@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const src = resolve(process.cwd(), "entry.png");
+const moduleDir = dirname(fileURLToPath(import.meta.url));
+const src = resolve(moduleDir, "entry.png");
 const dest = "/output/entry.png";
 
 const bytes = readFileSync(src);
